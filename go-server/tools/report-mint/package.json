@@ -3,6 +3,6 @@
   "private": true,
   "description": "Skeleton mint: renders the report IA contract's L0/gradient proof to PDF via headless Chromium",
   "dependencies": {
-    "puppeteer-core": "^24.0.0"
+    "puppeteer-core": "^26.0.0"
   }
 }
