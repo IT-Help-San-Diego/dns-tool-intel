@@ -13,14 +13,18 @@ fi
 # GO-2026-4341, plus the later set fixed through go1.26.6 (html/template XSS
 # escaper bypasses GO-2026-4980/-4982/-6091, net/http GO-2026-6089/-5026,
 # crypto/tls GO-2026-6090/-5856, net/url GO-2026-6218, encoding/xml GO-2026-6088,
-# encoding/asn1 GO-2026-5972). GOTOOLCHAIN selects the patched release; GOSUMDB must be a real
+# encoding/asn1 GO-2026-5972). The pin was then raised to go1.26.12 to clear the December
+# 2026 Dependency Security Audit: 22 code-reachable advisories across stdlib net/http,
+# mime/multipart, crypto/x509, crypto/tls, net/textproto and html/template, plus the
+# x/net (->v0.64.0) and x/text (->v0.44.0) module advisories. govulncheck now reports zero.
+# GOTOOLCHAIN selects the patched release; GOSUMDB must be a real
 # checksum DB (not `off`) or Go refuses to verify/use the toolchain module
 # ("checksum database disabled by GOSUMDB=off"). Project modules stay pinned via
 # go.sum (`go mod verify` covers them), so the sum DB is consulted only for the
 # toolchain itself. On a bump, update this literal + every workflow `go-version:` in
 # lockstep (scripts/check-workflow-pin-sync.sh) and reverify:
 #   GOSUMDB=sum.golang.org GOTOOLCHAIN=go1.26.X govulncheck ./go-server/...
-export GOTOOLCHAIN=go1.26.6
+export GOTOOLCHAIN=go1.26.12
 export GOSUMDB=sum.golang.org
 
 # Owl Semaphore derived display assets are PRE-RENDERED and committed. The canonical
