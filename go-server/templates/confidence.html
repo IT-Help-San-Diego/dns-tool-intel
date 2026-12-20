@@ -368,7 +368,6 @@
                                     <th scope="col" class="text-end">Pass Rate</th>
                                     <th scope="col" class="text-end">Brier</th>
                                     <th scope="col" class="text-end">Gap</th>
-                                    <th scope="col" class="text-center">Rating</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -380,9 +379,6 @@
                                     <td class="text-end">{{.PassRatePct}}</td>
                                     <td class="text-end"><code>{{.BrierDisplay}}</code></td>
                                     <td class="text-end"><code>{{.GapDisplay}}</code></td>
-                                    <td class="text-center">
-                                        <span class="badge bg-{{if eq .GapRating "excellent"}}success{{else if eq .GapRating "good"}}info{{else if eq .GapRating "adequate"}}warning{{else}}danger{{end}} text-uppercase u-badge-xxs">{{.GapRating}}</span>
-                                    </td>
                                 </tr>
                                 {{end}}
                             </tbody>
