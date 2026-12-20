@@ -71,6 +71,16 @@ if [[ ! -d "$WORKFLOW_DIR" ]]; then
   exit 1
 fi
 
+# Bash 3.2-compatible helper: populate an array from stdin without mapfile.
+read_lines_into() {
+  local __array_name="$1"
+  local __line
+  eval "$__array_name=()"
+  while IFS= read -r __line; do
+    eval "$__array_name+=(\"\$__line\")"
+  done
+}
+
 # Find every line of the form `<leading-ws><KEY>:<ws><value...>` in
 # active workflow files. The leading-whitespace + KEY + literal `:`
 # anchor is what filters out:
@@ -87,7 +97,7 @@ fi
 # `|| true` keeps the pipeline alive when grep matches zero lines so
 # the explicit zero-match check below is the failure path, not a
 # silent shell exit under `set -e`.
-mapfile -t matches < <(
+read_lines_into matches < <(
   grep -REn \
     "^[[:space:]]*${KEY}:[[:space:]]" \
     --include='*.yml' \

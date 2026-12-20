@@ -85,7 +85,7 @@ that term actually means in this codebase.
 
 ### Prerequisites
 
-- **Go 1.26.6 or newer** — [https://go.dev/dl/](https://go.dev/dl/)
+- **Go 1.26.12 or newer** — [https://go.dev/dl/](https://go.dev/dl/)
   (the exact minimum is in `go.mod`; older toolchains refuse to build)
 - **Git**
 

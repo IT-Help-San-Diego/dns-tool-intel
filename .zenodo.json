@@ -44,7 +44,7 @@
     "retrieval agents",
     "SHA-3 integrity"
   ],
-  "notes": "Builds from source with: go build ./go-server/cmd/server (Go 1.26.6+), or via the included Dockerfile. The two-repo open-core split (_oss.go stubs, -tags intel) was retired in v26.48 — the repositories were unified, build tags removed, and all stubs renamed _impl.go with full implementations; no functionality is withheld from this deposit. Dual-licensed by component: platform source under BUSL-1.1 (the deposit license shown here); the science documents (dns-tool-methodology, philosophical-foundations, owl-semaphore-mathematical-foundations) are CC-BY-4.0 — see LICENSING.md.",
+  "notes": "Builds from source with: go build ./go-server/cmd/server (Go 1.26.12+), or via the included Dockerfile. The two-repo open-core split (_oss.go stubs, -tags intel) was retired in v26.48 — the repositories were unified, build tags removed, and all stubs renamed _impl.go with full implementations; no functionality is withheld from this deposit. Dual-licensed by component: platform source under BUSL-1.1 (the deposit license shown here); the science documents (dns-tool-methodology, philosophical-foundations, owl-semaphore-mathematical-foundations) are CC-BY-4.0 — see LICENSING.md.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/IT-Help-San-Diego/dns-tool-intel",
