@@ -133,16 +133,16 @@ func TestInterpretations(t *testing.T) {
                 fn    func(float64) string
                 want  string
         }{
-                {0.005, interpretBrier, "Excellent"},
-                {0.03, interpretBrier, "Good"},
-                {0.07, interpretBrier, "Adequate"},
-                {0.15, interpretBrier, "Weak"},
-                {0.30, interpretBrier, "Poor"},
-                {0.01, interpretECE, "Excellent"},
-                {0.03, interpretECE, "Good"},
-                {0.07, interpretECE, "Adequate"},
-                {0.15, interpretECE, "Weak"},
-                {0.25, interpretECE, "Poor"},
+                {0.005, interpretBrier, "Near-perfect agreement with the fixture corpus"},
+                {0.03, interpretBrier, "Strong reliability weighting, minor deviations"},
+                {0.07, interpretBrier, "Reasonable weighting agreement, room for improvement"},
+                {0.15, interpretBrier, "Systematic over- or under-weighting detected"},
+                {0.30, interpretBrier, "Worse than random baseline (0.25)"},
+                {0.01, interpretECE, "Stated severity weight closely matches the fixture outcome"},
+                {0.03, interpretECE, "Minor weighting deviation, operationally reliable"},
+                {0.07, interpretECE, "Noticeable gap between severity weight and fixture outcome"},
+                {0.15, interpretECE, "Significant mis-weighting, severity scores unreliable"},
+                {0.25, interpretECE, "Severe mis-weighting, severity scores misleading"},
         }
         for _, tt := range tests {
                 got := tt.fn(tt.score)

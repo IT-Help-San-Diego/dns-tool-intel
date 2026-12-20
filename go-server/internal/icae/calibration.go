@@ -264,15 +264,15 @@ func computePerProtocolCalibration(predictions []PredictionOutcome) map[string]P
 func interpretBrier(score float64) string {
         switch {
         case score < 0.01:
-                return "Excellent — near-perfect agreement with the fixture corpus"
+                return "Near-perfect agreement with the fixture corpus"
         case score < 0.05:
-                return "Good — strong reliability weighting, minor deviations"
+                return "Strong reliability weighting, minor deviations"
         case score < 0.10:
-                return "Adequate — reasonable weighting agreement, room for improvement"
+                return "Reasonable weighting agreement, room for improvement"
         case score < 0.25:
-                return "Weak — systematic over- or under-weighting detected"
+                return "Systematic over- or under-weighting detected"
         default:
-                return "Poor — worse than random baseline (0.25)"
+                return "Worse than random baseline (0.25)"
         }
 }
 
@@ -322,15 +322,15 @@ func ratingFromGap(gap float64) string {
 func interpretECE(ece float64) string {
         switch {
         case ece < 0.02:
-                return "Excellent — stated severity weight closely matches the fixture outcome"
+                return "Stated severity weight closely matches the fixture outcome"
         case ece < 0.05:
-                return "Good — minor weighting deviation, operationally reliable"
+                return "Minor weighting deviation, operationally reliable"
         case ece < 0.10:
-                return "Adequate — noticeable gap between severity weight and fixture outcome"
+                return "Noticeable gap between severity weight and fixture outcome"
         case ece < 0.20:
-                return "Weak — significant mis-weighting, severity scores unreliable"
+                return "Significant mis-weighting, severity scores unreliable"
         default:
-                return "Poor — severe mis-weighting, severity scores misleading"
+                return "Severe mis-weighting, severity scores misleading"
         }
 }
 

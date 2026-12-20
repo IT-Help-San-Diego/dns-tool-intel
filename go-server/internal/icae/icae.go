@@ -138,6 +138,14 @@ type ReportMetrics struct {
         TotalAllCases          int
         HashAudit              *HashAuditResult
         Calibration            *CalibrationResult
+        // CalibrationFresh is the degraded calibration computed from the
+        // expert-assigned priors alone (no scan-volume evidence). It is the
+        // volume-independent, reproducible figure and the honest headline.
+        // Calibration is the volume-weighted (ratcheted) result: on an
+        // all-pass fixture corpus its Brier falls as scan volume accumulates
+        // (see volume_dependence_test.go), so it must never be presented
+        // alone as a calibration claim.
+        CalibrationFresh       *CalibrationResult
 }
 
 type RegressionEvent struct {

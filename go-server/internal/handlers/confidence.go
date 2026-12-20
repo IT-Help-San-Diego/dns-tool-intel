@@ -88,6 +88,10 @@ func confidenceStateHash(data gin.H, ts time.Time) string {
                         canonical += fmt.Sprintf("|brier=%s|ece=%s|cal_cases=%d",
                                 m.Calibration.BrierDisplay, m.Calibration.ECEDisplay, m.Calibration.TotalCases)
                 }
+                if m.CalibrationFresh != nil {
+                        canonical += fmt.Sprintf("|brier_fresh=%s|ece_fresh=%s",
+                                m.CalibrationFresh.BrierDisplay, m.CalibrationFresh.ECEDisplay)
+                }
                 for _, p := range m.Protocols {
                         canonical += fmt.Sprintf("|%s:%s:%d:%d",
                                 p.Protocol, p.EffectiveLevel, p.AnalysisPasses, p.CollectionPasses)
