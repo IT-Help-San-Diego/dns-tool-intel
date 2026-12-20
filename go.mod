@@ -1,6 +1,6 @@
 module dnstool
 
-go 1.26.6
+go 1.26.12
 
 require (
 	codeberg.org/miekg/dns v0.6.90
