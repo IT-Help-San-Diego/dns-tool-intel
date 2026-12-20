@@ -99,6 +99,13 @@ func (h *ConfidenceHandler) computeConfidenceBundle(ctx context.Context) (*icae.
 	ce.ApplyEvidence(metrics, icae.DefaultEvidenceCap)
 	calResult := icae.RunDegradedCalibration(ce)
 	metrics.Calibration = &calResult
+	// CalibrationFresh: expert-assigned priors only, no scan-volume evidence.
+	// Volume-independent and reproducible; the honest headline figure. The
+	// ratcheted metrics.Calibration above falls with scan volume on an all-pass
+	// corpus and is shown only as a labeled secondary, never as calibration.
+	freshCe := icae.NewCalibrationEngine()
+	freshResult := icae.RunDegradedCalibration(freshCe)
+	metrics.CalibrationFresh = &freshResult
 	return metrics, recent
 }
 
