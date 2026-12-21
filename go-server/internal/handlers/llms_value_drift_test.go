@@ -28,8 +28,10 @@ import (
 // This test fails the build if:
 //   - llms.txt's cited Brier/ECE no longer equal the fresh computation,
 //   - the "not real-world calibration" caveat disappears from either layer,
-//   - the page stops being plumbed to the fresh figures, or
-//   - the volume-weighted secondary loses its "not a calibration claim" label.
+//   - the page stops being plumbed to the fresh figures,
+//   - the volume-weighted secondary loses its "not a calibration claim" label, or
+//   - the isBasedOn reference count cited in llms.txt no longer matches the
+//     index page JSON-LD (the 10-vs-11 drift caught in the 2026-12-20 audit).
 //
 // Scope note: "the page shows the fresh figure" is asserted at the plumbing
 // level (the template renders CalibrationFresh.BrierDisplay/ECEDisplay). A
@@ -52,6 +54,17 @@ func TestCalibrationFigureDriftGuard(t *testing.T) {
 
 	brierRe := regexp.MustCompile(`Brier Score ([0-9]+\.[0-9]+)`)
 	eceRe := regexp.MustCompile(`Expected Severity-Weighting Error ([0-9]+\.[0-9]+)`)
+	// isBasedOn is written `isBasedOn` (backtick-quoted) in llms.txt; the
+	// optional backtick in the pattern lets the citation be found either way.
+	isBasedOnCountRe := regexp.MustCompile("isBasedOn`? links ([0-9]+) RFC/draft references")
+
+	// The actual isBasedOn reference count, measured from the index page
+	// JSON-LD (the producer), never from a hand-written list.
+	idxData, err := os.ReadFile("../../templates/index.html")
+	if err != nil {
+		t.Fatalf("reading index.html: %v", err)
+	}
+	actualRefs := countIsBasedOnRefs(t, string(idxData))
 
 	mirrors := []string{
 		"../../../static/llms.txt", // repo-root mirror
@@ -80,6 +93,14 @@ func TestCalibrationFigureDriftGuard(t *testing.T) {
 		if !strings.Contains(body, "not real-world calibration") {
 			t.Errorf("%s: missing the 'not real-world calibration' caveat", m)
 		}
+
+		// (3) the isBasedOn reference count llms.txt cites equals the actual
+		// count in the index page JSON-LD.
+		if rm := isBasedOnCountRe.FindStringSubmatch(body); rm == nil {
+			t.Errorf("%s: no 'isBasedOn links <n> RFC/draft references' citation found", m)
+		} else if got, _ := strconv.Atoi(rm[1]); got != actualRefs {
+			t.Errorf("%s: llms.txt cites %s isBasedOn references but the index page JSON-LD has %d — re-seed llms.txt", m, rm[1], actualRefs)
+		}
 	}
 
 	// Page layer: same caveat, plumbed to the fresh figures, and the
@@ -98,4 +119,28 @@ func TestCalibrationFigureDriftGuard(t *testing.T) {
 	if !strings.Contains(tbody, "Volume-weighted figure") || !strings.Contains(tbody, "not a calibration claim") {
 		t.Errorf("confidence.html: volume-weighted secondary missing its 'not a calibration claim' label")
 	}
+}
+
+// countIsBasedOnRefs counts the CreativeWork references in the JSON-LD
+// isBasedOn array of an index page template body.
+//
+// The homepage JSON-LD lives in one minified <script> line and carries a
+// {{.AppVersion}} template action, so it is not valid JSON and cannot be
+// json.Unmarshal'd directly. The isBasedOn array contains only flat objects
+// (no nested arrays, and no ']' character in any name or URL), so the first
+// ']' after the opener closes the array and every reference inside it is a
+// "@type":"CreativeWork" object.
+func countIsBasedOnRefs(t *testing.T, body string) int {
+	t.Helper()
+	const opener = `"isBasedOn":[`
+	i := strings.Index(body, opener)
+	if i < 0 {
+		t.Fatalf("index.html JSON-LD has no isBasedOn array")
+	}
+	rest := body[i+len(opener):]
+	j := strings.Index(rest, "]")
+	if j < 0 {
+		t.Fatalf("index.html isBasedOn array has no closing bracket")
+	}
+	return strings.Count(rest[:j], `"@type":"CreativeWork"`)
 }
